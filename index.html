@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>When Is ABO-Incompatible Plasma Safe to Transfuse?</title>
+<meta name="claude:search" content="A cinematic dark slide-style website presenting a review of hemolytic transfusion reactions from ABO-incompatible plasma and a proposed antibody-load calculation. Navigate with arrow keys, scroll, or buttons. Animated red blood cells and antibody shapes float in the background. Resembles a conference keynote deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+@property --a{syntax:'<color>';inherits:true;initial-value:#E5484D}
+:root{transition:--a 1s;--a:#E5484D;--u:19.2px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#000;color:#EDEAF2;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 40%,transparent 20%,#060912 95%),linear-gradient(#060912aa,transparent 25%,transparent 70%,#060912)}
+#st{background:#060912;position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(var(--s,1));overflow:hidden}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.8);padding:0 154px 90px;opacity:0;visibility:hidden;filter:blur(14px);transform:translateX(calc(var(--d,1)*130px)) scale(.985);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s,visibility 0s .9s}
+.sl.on{opacity:1;visibility:visible;filter:none;transform:none;transition-delay:0s}
+.r{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.on .r{opacity:1;transform:none;filter:none;transition-delay:calc(.3s + var(--i)*.11s)}
+.k{margin:0;font-size:calc(var(--u)*1.05);letter-spacing:.22em;text-transform:uppercase;color:var(--a);font-weight:600;display:flex;align-items:center;gap:1em}
+.k:before{content:"";width:3em;height:2px;background:var(--a)}
+h2{margin:0;font:500 calc(var(--u)*4.4)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.02em;max-width:18em}
+.rule{display:block;height:2px;width:0;background:linear-gradient(90deg,var(--a),transparent);transition:width 1.4s cubic-bezier(.2,.7,.2,1) .5s}
+.on .rule{width:520px}
+ul{list-style:none;margin:calc(var(--u)*1) 0 0;padding:0;display:grid;gap:calc(var(--u)*1.1);max-width:62em}
+li{font-size:calc(var(--u)*2.1);line-height:1.4;padding:calc(var(--u)*.5) 0 calc(var(--u)*.5) 2.2em;position:relative;border-bottom:1px solid #ffffff12;color:#DCD8E6}
+li:before{content:"";position:absolute;left:.4em;top:1.05em;width:.5em;height:.5em;background:var(--a);transform:rotate(45deg);box-shadow:0 0 14px var(--a)}
+.g{display:grid;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #ffffff1a;border-radius:18px;padding:calc(var(--u)*2.2);backdrop-filter:blur(14px);box-shadow:0 20px 60px #0008;transition:border-color .3s,box-shadow .3s,transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s}
+.on .card:hover{border-color:var(--a);box-shadow:0 0 40px -8px var(--a)}
+.card h3{margin:0 0 .5em;font:700 calc(var(--u)*1.9)/1.2 'Space Grotesk',sans-serif;color:var(--a)}
+.card p{margin:0;font-size:calc(var(--u)*1.7);line-height:1.45;color:#D4D0DE}
+.big{font:700 calc(var(--u)*6.4)/1 'Space Grotesk',sans-serif;background:linear-gradient(120deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.15em}
+.big small{font-size:.45em}
+.lead{margin:0;font-size:calc(var(--u)*2.1);color:#B8B4C6}
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*1.2);margin:calc(var(--u)*1) 0}
+.pill{font:500 calc(var(--u)*2.6)/1 'Space Grotesk',sans-serif;padding:.55em .9em;border:1px solid var(--a);border-radius:999px;background:#ffffff08;box-shadow:0 0 30px -10px var(--a)}
+.op{font:500 calc(var(--u)*3.4)/1 'Space Grotesk',sans-serif;color:var(--a)}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:calc(var(--u)*1)}
+.tb div{padding:calc(var(--u)*1.1) calc(var(--u)*1.5);font-size:calc(var(--u)*1.65);line-height:1.35;background:#ffffff08}
+.tb .h{font:700 calc(var(--u)*1.9) 'Space Grotesk',sans-serif;background:var(--a);color:#0a0d18}
+.ref{margin:0;font-size:calc(var(--u)*1.2);color:#8D90A6;max-width:60em}
+.cover h1{margin:0;font:700 calc(var(--u)*7.4)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;max-width:12em;background:linear-gradient(100deg,#fff 20%,var(--a) 50%,#fff 80%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.sub{margin:0;font-size:calc(var(--u)*1.7);color:#9AA3B8;max-width:44em;line-height:1.5}
+.hint{margin:calc(var(--u)*2) 0 0;font-size:calc(var(--u)*1.2);letter-spacing:.2em;text-transform:uppercase;color:var(--a);animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+nav{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:26px 70px 30px;z-index:30}
+#ct{font:500 calc(var(--u)*1.2) 'Space Grotesk',sans-serif;letter-spacing:.15em;color:#9AA3B8;min-width:9em}
+#pp{display:flex;gap:.6vw}
+button{font:inherit;color:#9AA3B8;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:999px;padding:.5em 1.1em;font-size:calc(var(--u)*1.05);cursor:pointer;transition:.3s}
+button:hover,button.a{color:#fff;border-color:var(--a);box-shadow:0 0 18px -4px var(--a)}
+button.a{background:#ffffff14}
+#ar{display:flex;gap:.5vw;min-width:9em;justify-content:flex-end}
+#pg{position:absolute;bottom:0;left:0;height:3px;background:var(--a);box-shadow:0 0 12px var(--a);transition:width .8s cubic-bezier(.2,.7,.2,1);z-index:6}
+.glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glow:before,.glow:after{content:"";position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(90px);opacity:.22;background:var(--a)}
+.glow:before{left:-200px;top:-250px;animation:dr 18s ease-in-out infinite alternate}
+.glow:after{right:-250px;bottom:-350px;animation:dr 22s ease-in-out infinite alternate-reverse}
+@keyframes dr{to{transform:translate(220px,120px) scale(1.15)}}
+.spot{position:absolute;left:0;top:0;width:620px;height:620px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 24%,transparent),transparent);transition:transform .25s ease-out;transform:translate(1300px,300px)}
+.sl:before{content:"";position:absolute;right:-230px;top:50%;width:760px;height:760px;margin-top:-380px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--a) 40%,transparent);box-shadow:inset 0 0 140px color-mix(in srgb,var(--a) 14%,transparent);animation:spin 60s linear infinite;z-index:-1}
+.s1:after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--a),transparent);box-shadow:0 0 30px var(--a);opacity:.5;animation:scan 5s linear infinite;z-index:-1}
+.s2:after,.s4:after{content:"";position:absolute;right:140px;top:50%;width:300px;height:300px;margin-top:-150px;border-radius:50%;border:2px solid var(--a);animation:rip 4.5s ease-out infinite;z-index:-1}
+.s3:after{content:"";position:absolute;right:-300px;top:50%;width:900px;height:900px;margin-top:-450px;border-radius:50%;background:conic-gradient(transparent,color-mix(in srgb,var(--a) 24%,transparent),transparent 40%);filter:blur(30px);animation:spin 14s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{from{top:-2%}to{top:102%}}
+@keyframes rip{from{transform:scale(.2);opacity:.7}to{transform:scale(3);opacity:0}}
+.on h2{background:linear-gradient(100deg,#EDEAF2 0 40%,var(--a) 50%,#EDEAF2 60% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hs 2s ease .7s both}
+@keyframes hs{from{background-position:100% 0}to{background-position:0 0}}
+.card{position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff16,transparent);transform:skewX(-20deg)}
+.on .card:after{animation:sw 1.6s ease .9s 1}
+@keyframes sw{to{left:130%}}
+.on .card:hover{transform:translateY(-8px) scale(1.02)}
+.on .pill{animation:pu 3s ease-in-out 1.5s infinite}
+@keyframes pu{50%{box-shadow:0 0 50px -2px var(--a)}}
+.ix{position:absolute;inset:0;z-index:20;background:#060912ee;backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(5,1fr);gap:28px;padding:90px 70px 120px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.ix.on{opacity:1;visibility:visible;transition-delay:0s}
+.ix h4{margin:0 0 18px;font:700 21px 'Space Grotesk',sans-serif;color:var(--c);letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--c);padding-bottom:12px}
+.ix small{display:block;color:#9AA3B8;font:500 15px Inter,sans-serif;margin-top:4px;letter-spacing:.05em;text-transform:none}
+.ix a{display:block;padding:7px 0 7px 14px;font-size:17px;line-height:1.3;color:#cfcadb;cursor:pointer;border-left:2px solid #ffffff18;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s,padding .25s,color .25s,border-color .25s}
+.ix.on a{opacity:1;transform:none;transition-delay:calc(var(--j)*25ms + .15s),calc(var(--j)*25ms + .15s),0s,0s,0s}
+.ix a:hover,.ix a.c{color:#fff;border-color:var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),transparent);padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head><body>
+<canvas id="cv"></canvas><div class="glow"></div><div class="spot" id="sp"></div><div class="vig"></div><div id="st"></div><div id="pg"></div>
+<nav><span id="ct"></span><div id="pp"></div><div id="ar"><button id="ixb">☰ Index</button><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button><button id="fs" aria-label="Fullscreen">⤢</button></div></nav>
+<script>
+const SEC=[['Person 1','Introduction & Objectives','#E5484D',.9],['Person 2','Materials & Methods','#2DD4BF',.5],['Person 3','Results','#F5B942',.8],['Person 4','Discussion','#A78BFA',.65],['Person 5','Conclusions','#F08A78',.9]];
+const S=[
+[0,'','cover'],
+[0,'Introduction to ABO-Incompatible Plasma','u',['Blood transfusion is a life-saving medical procedure.','ABO incompatibility can cause hemolytic transfusion reactions (HTRs).','Donor plasma may contain anti-A and anti-B antibodies that react with the recipient’s red blood cells (RBCs).']],
+[0,'Major vs. Minor ABO Incompatibility','c',[['Major','Recipient antibodies react with donor RBCs and may cause severe acute intravascular hemolysis.'],['Minor','Antibodies in donor plasma react with recipient RBCs. Often less severe, but serious complications and deaths have been reported.']],2],
+[0,'Blood Products and Minor ABO Incompatibility','u',['May occur with platelet products, plasma, granulocyte concentrates, and whole blood.','Example: group O platelets transfused to a non-O recipient.','Donor plasma may introduce anti-A or anti-B antibodies into the recipient.','The amount of plasma varies between blood products.']],
+[0,'Current Approach: Antibody Titer','u',['Antibody titer is commonly used to assess the risk of ABO-incompatible plasma.','Blood banks use different anti-A and anti-B titer cutoffs.','There is no universal consensus on the appropriate cutoff.','Testing methods and transfusion policies vary between institutions.']],
+[0,'Study Objectives','u',['Review reported HTRs associated with minor ABO incompatibility.','Estimate the antibody load involved in reported reactions.','Assess transfusion risk using antibody load rather than titer alone.','Propose antibody-load cutoffs to help reduce HTR risk.']],
+[1,'Definition of Hemolytic Transfusion Reaction (HTR)','u',['Some older studies used changes in hemoglobin (Hb), hematocrit (Hct), and red blood cell concentration to identify HTRs.','A decrease of at least 8% in at least two of these parameters within 48 hours was classified as an HTR in those studies.']],
+[1,'Eligibility Criteria','u',['Adult patients or volunteers aged 19 years or older.','Transfusion of ABO-incompatible plasma-containing blood products.','Available anti-A or anti-B IgM/IgG antibody titers.','Product volume or information needed to estimate plasma volume.','Clinical or laboratory findings compatible with an HTR.']],
+[1,'Exclusion Criteria and Data Collection','u',['Patients aged 18 years or younger were excluded.','Reactions following immune globulin products or red blood cell concentrate transfusions were excluded.','Collected: recipient characteristics, blood groups, transfused products, antibody titers, plasma volume, symptoms, laboratory findings, and outcomes.']],
+[1,'Estimating Plasma Volume','c',[['Whole blood','Assumed volume of 500 mL and hematocrit of 0.40.'],['Platelets in plasma','Assumed plasma volume of 300 mL.'],['Apheresis platelets in additive solution','Plasma volume estimated as one-third of the total volume.']],3,'When plasma volume was not reported, the study used estimates:'],
+[1,'Antibody Load Calculation','f',['Antibody load (AU)','=','Titer','×','Plasma volume (mL)'],['AU means arbitrary units; IgM and IgG loads were calculated separately.','Room-temperature NaCl titration was considered to represent IgM.','The indirect antiglobulin test (IAT) at 37°C was considered to represent IgG.']],
+[2,'Overview of Included Cases','n',[[43,'','papers published between 1940 and 2023'],[90,'','HTR cases with anti-A or anti-B in ABO-incompatible products'],['non-O','','recipients; the reported cases were compiled and analyzed']]],
+[2,'Antibody Load in Reported HTRs','u',['Antibody loads varied widely among reported HTR cases.','Many cases involved high antibody content.','Some reactions occurred at comparatively low calculated antibody loads.','Both antibody titer and plasma volume contributed to the calculated load.']],
+[2,'Lowest Reported Load After a Single Transfusion','n',[[12480,' AU','32 × 390 mL, for each antibody type']],['Product: an apheresis platelet unit.','Anti-A IgM and IgG titers were both 32.','Estimated plasma volume was 390 mL.']],
+[2,'Proposed Antibody-Load Cutoffs','n',[[10000,' AU','IgM cutoff'],[30000,' AU','IgG cutoff']],['Based on the reviewed cases; could have mitigated almost all reported HTRs.','Proposed risk-reduction thresholds, not guarantees of safety.']],
+[2,'Main Findings','u',['Antibody loads varied across reported cases.','Some recipients did not develop HTR despite high antibody loads.','The relationship between antibody load and HTR was not consistently linear.','Antibody load alone could not explain every reaction.']],
+[3,'Cases Without HTR','u',['Some recipients did not develop HTR despite receiving products with high antibody content.','Antibody load was not the only factor associated with the outcome.','Differences between patients may contribute to the variation in reactions.']],
+[3,'Multiple Transfused Units','u',['Receiving multiple products may increase cumulative antibody exposure.','Adding the antibody loads from multiple products may help estimate total exposure.','The number of reported HTR cases involving multiple units was limited.']],
+[3,'ABO Antigens and Secretor Status','u',['ABO antigens are present on RBCs and other cells, including endothelial cells.','These antigens can interact with anti-A and anti-B antibodies.','Secretor status may influence the amount of soluble ABO antigens and may affect antibody interactions.']],
+[3,'Antibody and RBC Factors','c',[['Antibody affinity','May influence antibody binding.'],['IgM','An effective activator of the complement system.'],['IgG subclasses','Differ in their ability to activate complement.'],['RBC antigen density','Varies and may influence antibody binding.']],2],
+[3,'Complement Activation and Regulation','u',['Complement activation may contribute to hemolysis.','CD55 and CD59 are regulatory proteins on the RBC membrane.','Factor I and Factor H also regulate complement activity.','Differences in these factors may help explain why recipients respond differently to similar antibody loads.']],
+[4,'Antibody Titer vs. Antibody Load','t',[['Antibody Titer','Antibody Load'],['Measures antibody strength through titration.','Estimates antibody content using titer and plasma volume.'],['Does not directly account for plasma volume.','Incorporates the volume of plasma transfused.'],['Cutoffs and methods vary between institutions.','Provides a common calculation framework.'],['Focuses on the titer of a product.','Can help estimate cumulative exposure from multiple products.']]],
+[4,'Clinical Relevance','u',['Antibody load may help assess risk of ABO-incompatible plasma-containing products.','Relevant products: group A plasma, group O whole blood, and group O apheresis platelets.','Particularly useful when multiple products are transfused.','Risk assessment should balance transfusion safety and product availability.']],
+[4,'Study Limitations','u',['The analysis relied on published reports and cases.','Antibody titration methods and reagents varied.','Missing information required plasma-volume estimates.','Few reported cases involved HTRs after multiple-unit transfusions.','The proposed cutoffs do not guarantee that an HTR will be prevented.']],
+[4,'Conclusions','u',['Antibody load may be a useful additional method for assessing transfusion risk.','Proposed cutoffs: 10,000 AU for IgM and 30,000 AU for IgG.','It incorporates both antibody titer and plasma volume.','Patient-specific factors and complement regulation may also influence outcomes.','Further evidence and standardization are needed.']],
+[4,'Take-Home Message','u',['Minor ABO incompatibility can cause serious transfusion reactions.','Titer alone does not account for the plasma volume transferred.'.replace('transferred','transfused'),'Antibody load may improve risk assessment, especially with multiple products.','The proposed cutoffs may reduce risk but do not guarantee safety.'],'Shen C, Bengtsson J, Jöud M, Storry JR, Kjeldsen-Kragh J. When is ABO-incompatible plasma safe to transfuse? Blood Transfusion. 2025;23(5):393–408. https://doi.org/10.2450/BloodTransfus.941']
+];
+const BIND=new Set([2,3,19,20]);
+let n=0;const A=c=>`class="r ${c||''}" style="--i:${n++}"`;
+const U=d=>`<ul>${d.map(x=>`<li ${A()}>${x}</li>`).join('')}</ul>`;
+const ST=d=>d.map(([v,s,l])=>`<div ${A('card')}><div class="big">${isNaN(v)?v:`<b data-n="${v}">0</b>`}${s?`<small>${s}</small>`:''}</div><p>${l}</p></div>`).join('');
+function R(s,i){n=0;const q=SEC[s[0]];let h=`<section class="sl s${s[0]}${s[2]=='cover'?' cover':''}" id="sl${i}">`;
+if(s[2]=='cover')return h+`<p ${A('k')}>Transfusion Medicine · Team Presentation</p><h1 ${A()}>When Is ABO-Incompatible Plasma Safe to Transfuse?</h1><p ${A('sub')}>Shen C, Bengtsson J, Jöud M, Storry JR, Kjeldsen-Kragh J. Blood Transfusion. 2025;23(5):393–408</p><p ${A('hint')}>Press → or scroll to begin</p></section>`;
+h+=`<p ${A('k')}>${q[0]} · ${q[1]}</p><h2 ${A()}>${s[1]}</h2><i ${A('rule')}></i>`;
+const d=s[3],t=s[2];
+if(t=='u')h+=U(d)+(s[4]?`<p ${A('ref')}>${s[4]}</p><p ${A('ref')}><b>Thank you for listening.</b></p>`:'');
+if(t=='c')h+=(s[4]?`<p ${A('lead')}>${s[4]}</p>`:'')+`<div class="g g${s[3].length>2&&s[3].length<4?3:s[3].length==4?2:2}">`.replace(/g g\d/,'g g'+(d.length==3?3:2))+d.map(([a,b])=>`<div ${A('card')}><h3>${a}</h3><p>${b}</p></div>`).join('')+'</div>';
+if(t=='f')h+=`<div class="fm">${d.map((x,j)=>`<span ${A(j%2?'op':'pill')}>${x}</span>`).join('')}</div>`+U(s[4]);
+if(t=='n')h+=(d.length==1?`<div class="g g2">${ST(d)}<div>${U(s[4])}</div></div>`:`<div class="g g${d.length}">${ST(d)}</div>`+(s[4]?U(s[4]):''));
+if(t=='t')h+=`<div class="tb">${d.map((r,j)=>r.map(c=>`<div ${A(j?'':'h')}>${c}</div>`).join('')).join('')}</div>`;
+return h+'</section>'}
+const st=document.getElementById('st');st.innerHTML=S.map(R).join('');st.append(document.querySelector('nav'),document.getElementById('pg'));st.prepend(document.getElementById('cv'),document.querySelector('.glow'),document.getElementById('sp'),document.querySelector('.vig'));
+const E=[...st.querySelectorAll('.sl')],N=S.length,pp=document.getElementById('pp');
+SEC.forEach((q,i)=>{const b=document.createElement('button');b.textContent='P'+(i+1);b.title=q[1];b.onclick=()=>go(S.findIndex(s=>s[0]==i));pp.appendChild(b)});
+let cur=-1,acc=[229,72,77],tacc=acc,k=.003,ca=.9,tca=.9,tm;
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function go(i,dir){i=Math.max(0,Math.min(N-1,i));if(i==cur)return;dir=dir||(i>cur?1:-1);const o=E[cur],e=E[i];
+if(o){o.style.setProperty('--d',-dir);o.classList.remove('on')}
+e.style.setProperty('--d',dir);void e.offsetWidth;e.classList.add('on');cur=i;
+const q=SEC[S[i][0]];document.documentElement.style.setProperty('--a',q[2]);tacc=hex(q[2]);tca=q[3];k=BIND.has(i)?.03:.003;
+document.getElementById('ct').textContent=String(i+1).padStart(2,'0')+' / '+N;
+document.getElementById('pg').style.width=(i+1)/N*100+'%';
+[...pp.children].forEach((b,j)=>b.classList.toggle('a',j==S[i][0]));
+if(location.hash!='#n'+i)history.replaceState(null,'','#n'+i);
+e.querySelectorAll('[data-n]').forEach(x=>{const T=+x.dataset.n,t0=performance.now()+600;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1600));x.textContent=Math.round(T*(1-Math.pow(1-p,4))).toLocaleString('en-US');if(p<1&&e.classList.contains('on'))requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const ix=document.createElement('div');ix.className='ix';ix.innerHTML=SEC.map((q,si)=>`<div style="--c:${q[2]}"><h4>${q[0]}<small>${q[1]}</small></h4>${S.map((s,i)=>s[0]==si?`<a data-i="${i}" style="--j:${i}">${i?String(i).padStart(2,'0')+' · '+s[1]:'Title slide'}</a>`:'').join('')}</div>`).join('');st.append(ix);
+const tog=v=>{ix.classList.toggle('on',v);ix.querySelectorAll('a').forEach(a=>a.classList.toggle('c',+a.dataset.i==cur))};
+ix.onclick=e=>{const a=e.target.closest('a');if(a){go(+a.dataset.i);tog(false)}};document.getElementById('ixb').onclick=()=>tog();
+const nx=()=>ix.classList.contains('on')||go(cur+1,1),pv=()=>ix.classList.contains('on')||go(cur-1,-1);
+document.getElementById('nx').onclick=nx;document.getElementById('pv').onclick=pv;
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{const c=e.key;if(['ArrowRight','ArrowDown','PageDown',' '].includes(c)){e.preventDefault();nx()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(c))pv();else if(c=='Home')go(0);else if(c=='End')go(N-1);else if(c=='i'||c=='I')tog();else if(c=='Escape')tog(false)});
+let lk=0;addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<25||Date.now()<lk)return;lk=Date.now()+950;e.deltaY>0?nx():pv()},{passive:true});
+let tx=0;const ax=t=>t.clientX;addEventListener('touchstart',e=>tx=ax(e.touches[0]),{passive:true});addEventListener('touchend',e=>{const d=ax(e.changedTouches[0])-tx;if(Math.abs(d)>50)d<0?nx():pv()});
+addEventListener('hashchange',()=>{const m=/^#n(\d+)$/.exec(location.hash);if(m)go(+m[1])});
+/* background: blood cells + antibodies */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);let W,H,mx=0,my=0;
+const rs=()=>{W=1920;H=1080;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)};rs();
+const rn=(a,b)=>a+Math.random()*(b-a);
+const cells=[...Array(38)].map(()=>{const z=rn(.3,1);return{x:rn(0,W),y:rn(0,H),z,r:12+z*34,vx:rn(-.3,.3),vy:rn(-.25,.25),t:rn(0,6),w:rn(-.012,.012)}});
+const abs=[...Array(28)].map(()=>({x:rn(0,W),y:rn(0,H),a:rn(0,6),vx:rn(-.3,.3),vy:rn(-.3,.3),c:cells[0|rn(0,38)],s:rn(9,16)}));
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const r=st.getBoundingClientRect(),sc=r.width/1920;document.getElementById('sp').style.transform=`translate(${(e.clientX-r.left)/sc-310}px,${(e.clientY-r.top)/sc-310}px)`});
+function fr(){cx.clearRect(0,0,W,H);acc=acc.map((v,i)=>v+(tacc[i]-v)*.04);ca+=(tca-ca)*.04;
+for(const c of cells){c.x+=c.vx*c.z;c.y+=c.vy*c.z;c.t+=c.w;if(c.x<-80)c.x=W+80;if(c.x>W+80)c.x=-80;if(c.y<-80)c.y=H+80;if(c.y>H+80)c.y=-80;
+const x=c.x+mx*70*c.z,y=c.y+my*45*c.z,a=ca*(.15+c.z*.4),g=cx.createRadialGradient(x-c.r*.3,y-c.r*.3,1,x,y,c.r);
+g.addColorStop(0,`rgba(${acc.map(v=>Math.round(v*.85))},${a})`);g.addColorStop(1,`rgba(${acc.map(v=>Math.round(v*.22))},${a*.7})`);
+cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,c.r,c.r*(.55+.45*Math.abs(Math.cos(c.t))),c.t,0,6.3);cx.fill();
+cx.fillStyle=`rgba(20,0,6,${a*.5})`;cx.beginPath();cx.ellipse(x,y,c.r*.45,c.r*.45*(.55+.45*Math.abs(Math.cos(c.t))),c.t,0,6.3);cx.fill()}
+cx.lineCap='round';cx.lineWidth=2;cx.strokeStyle=`rgba(${acc.map(Math.round)},.7)`;cx.shadowColor=`rgb(${acc.map(Math.round)})`;cx.shadowBlur=8;
+for(const a of abs){a.vx=(a.vx+(a.c.x-a.x)*k*.01)*.985;a.vy=(a.vy+(a.c.y-a.y)*k*.01)*.985;if(k<.01){a.vx+=rn(-.02,.02);a.vy+=rn(-.02,.02)}a.x+=a.vx;a.y+=a.vy;a.a+=.004;
+if(k<.01){if(a.x<-40)a.x=W+40;if(a.x>W+40)a.x=-40;if(a.y<-40)a.y=H+40;if(a.y>H+40)a.y=-40}
+const s=a.s;cx.save();cx.translate(a.x,a.y);cx.rotate(a.a);cx.beginPath();cx.moveTo(0,s);cx.lineTo(0,0);cx.lineTo(-s*.7,-s*.8);cx.moveTo(0,0);cx.lineTo(s*.7,-s*.8);cx.stroke();cx.restore()}
+cx.shadowBlur=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(fr)}
+fr();
+const fit=()=>{const s=st.style;s.setProperty('--r','0deg');s.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))};addEventListener('resize',fit);fit();
+const m=/^#n(\d+)$/.exec(location.hash);go(m?+m[1]:0,1);
+</script></body></html>
